@@ -13,7 +13,7 @@ export type Accent = (typeof accents)[number];
 
 export const stack = {
   commerce: ["NetSuite", "SuiteScript", "SuiteCommerce", "Shopify", "Liquid"],
-  frontend: ["JavaScript", "React", "Vue", "Astro", "HTML", "SCSS"],
+  frontend: ["JavaScript", "TypeScript", "React", "Vue", "Astro", "HTML", "SCSS"],
   backend: ["PHP", "Laravel", "Python", "SQL", "Supabase"],
   tools: ["Git", "WordPress", "Figma", "Vercel"],
 } as const;
@@ -24,6 +24,7 @@ export const cases = [
   { key: "suitescript", accent: "green", tags: ["SuiteScript 2.x", "JavaScript", "NetSuite"] },
   { key: "suitecommerce", accent: "magenta", tags: ["SuiteCommerce", "JavaScript", "SCSS"] },
   { key: "shopify", accent: "yellow", tags: ["Shopify", "Liquid", "JavaScript"] },
+  { key: "shopifyApps", accent: "red", tags: ["Shopify Admin API", "GraphQL", "JavaScript"] },
   { key: "integrations", accent: "orange", tags: ["REST APIs", "NetSuite", "Shopify"] },
 ] as const;
 export type CaseKey = (typeof cases)[number]["key"];
@@ -54,10 +55,16 @@ export const jobs = [
 ] as const;
 export type JobKey = (typeof jobs)[number]["key"];
 
-export const education = [
-  { key: "cs50", school: "Harvard · CS50", years: "2025" },
-  { key: "coderhouse", school: "Coderhouse", years: "2023 – 2024" },
+// years vacío = no se muestra el año. credentials: links a las credenciales (label null = texto "Credencial" de i18n).
+type Credential = { label: string | null; url: string };
+export const education: { key: string; school: string; years: string; credentials?: Credential[] }[] = [
+  { key: "shopifyDev", school: "Shopify · Development Fundamentals", years: "2025", credentials: [{ label: null, url: "https://www.credly.com/badges/13132dab-feea-4db9-b7ab-edf7e9f2a026/public_url" }] },
+  { key: "cs50", school: "Harvard · CS50", years: "2025", credentials: [{ label: null, url: "https://certificates.cs50.io/b492776a-5b08-43a7-bcf8-08edf17ee80b.pdf" }] },
+  { key: "coderhouse", school: "Coderhouse", years: "2023 – 2024", credentials: [
+    { label: "JavaScript", url: "https://pub.coderhouse.com/legacy-certificates/65089c00a2de4b8cedaac974" },
+    { label: "React", url: "https://pub.coderhouse.com/legacy-certificates/65fdd33ae6b92a711b309233" },
+  ] },
   { key: "hack", school: "Hack Academy", years: "2020" },
   { key: "udelar", school: "Universidad de la República", years: "2012 – 2018" },
-] as const;
-export type EduKey = (typeof education)[number]["key"];
+];
+export type EduKey = "shopifyDev" | "cs50" | "coderhouse" | "hack" | "udelar";

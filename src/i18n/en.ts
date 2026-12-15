@@ -15,9 +15,9 @@ export default {
   about: {
     title: "about",
     body: [
-      "I'm a full stack developer based in Montevideo, Uruguay. I work at UnlockCommerce, where I design and build e-commerce and ERP solutions for companies running on NetSuite and Shopify.",
-      "Before writing code I spent years as a creative copywriter and graphic designer in advertising agencies. That background still shows: I care about how things read, how they look and whether people actually understand them.",
-      "I studied Communication Sciences, trained as a full stack developer at Hack Academy and I keep learning. Most recently, Harvard's CS50.",
+      "I'm a full stack developer based in Montevideo, Uruguay. At UnlockCommerce I design and build e-commerce solutions on NetSuite and Shopify, from the storefront customers see to the processes that keep it running behind the scenes.",
+      "I came to code from advertising, after years as a copywriter and designer. Looking back, it feels like I was preparing all along: in the end, programming is about understanding the problem well and communicating the solution clearly.",
+      "I studied Communication Sciences, trained as a full stack developer at Hack Academy and never stopped learning. Most recently: Harvard's CS50 and Shopify's Development Fundamentals certification.",
     ],
     stackTitle: "Tools I use",
     stack: { commerce: "Commerce", frontend: "Front end", backend: "Back end & data", tools: "Tools" },
@@ -29,6 +29,7 @@ export default {
       suitescript: { label: "NetSuite", title: "Automating the back office with SuiteScript", text: "User event, scheduled and map/reduce scripts and Suitelets that automate order, inventory and fulfillment workflows, so teams stop doing by hand what NetSuite can do on its own." },
       suitecommerce: { label: "SuiteCommerce", title: "B2B and B2C stores on NetSuite", text: "Themes and extensions for SuiteCommerce storefronts: custom checkout steps, customer-specific pricing and account features, all running on live NetSuite data." },
       shopify: { label: "Shopify", title: "Custom Shopify themes", text: "Online Store 2.0 themes and sections in Liquid that merchants can edit on their own from the theme editor, built to be fast and accessible." },
+      shopifyApps: { label: "Shopify", title: "Custom Shopify apps", text: "Custom apps built on the Shopify Admin API and app extensions: admin and checkout extensions, automations and tools shaped around how each store actually works." },
       integrations: { label: "Integrations", title: "Shopify and NetSuite, in sync", text: "Keeping orders, stock, prices and customers in sync between the storefront and the ERP, so both sides always tell the same story." },
     },
   },
@@ -43,8 +44,10 @@ export default {
       escenario: { role: "Creative Copywriter", text: "Campaigns for TV, radio, print and digital." },
       vaca: { role: "Creative Copywriter & Graphic Designer", text: "Concepts, copy and design for advertising campaigns." },
     },
-    educationTitle: "Education",
+    credential: "Credential",
+    educationTitle: "Education & certifications",
     education: {
+      shopifyDev: "Official Shopify certification for developers.",
       cs50: "Introduction to Computer Science: C, Python, SQL, algorithms and data structures.",
       coderhouse: "JavaScript and React courses.",
       hack: "Full Stack Developer bootcamp: front end, PHP, Laravel and MySQL.",

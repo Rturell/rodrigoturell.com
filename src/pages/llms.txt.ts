@@ -1,12 +1,15 @@
 import type { APIRoute } from "astro";
 import { paths } from "../i18n";
 import en from "../i18n/en";
-import { profile, stack, cases, jobs, education, earlier, sideProjects, type StackGroup } from "../data";
+import { profile, stack, cases, jobs, education, earlier, sideProjects, type StackGroup, type EduKey } from "../data";
 
 // Resumen en texto plano para agentes de IA (https://llmstxt.org). Se arma con los mismos datos que la página.
 export const GET: APIRoute = ({ site }) => {
   const url = (p: string) => new URL(p, site).href;
   const groups = Object.keys(stack) as StackGroup[];
+  // Proyectos personales ocultos hasta pulirlos (igual que en Home.astro). Para volver a listarlos:
+  // ${sideProjects.map((p) => `- ${en.projects.items[p.key].name}: ${en.projects.items[p.key].text}${"live" in p ? ` ${p.live}` : ""}`).join("\n")}
+  void sideProjects;
   const body = `# ${profile.name}
 
 > ${en.meta.description}
@@ -27,11 +30,10 @@ ${jobs.map((j) => `- ${en.experience.items[j.key].role} at ${j.company} (${j.sta
 
 ## Education
 
-${education.map((e) => `- ${e.school} (${e.years}): ${en.experience.education[e.key]}`).join("\n")}
+${education.map((e) => `- ${e.school}${e.years ? ` (${e.years})` : ""}: ${en.experience.education[e.key as EduKey]}${e.credentials ? ` Credential: ${e.credentials.map((c) => c.url).join(", ")}` : ""}`).join("\n")}
 
 ## Projects
 
-${sideProjects.map((p) => `- ${en.projects.items[p.key].name}: ${en.projects.items[p.key].text}${"live" in p ? ` ${p.live}` : ""}`).join("\n")}
 ${earlier.map((e) => `- ${e.name}: ${en.earlier.items[e.key]}${"live" in e ? ` ${e.live}` : ""}`).join("\n")}
 
 ## Contact

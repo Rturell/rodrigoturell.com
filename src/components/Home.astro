@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { languages, paths, t, type Lang } from "../i18n";
-import { profile, stack, cases, sideProjects, earlier, jobs, education, type StackGroup } from "../data";
+import { profile, stack, cases, sideProjects, earlier, jobs, education, type StackGroup, type EduKey } from "../data";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -152,9 +152,16 @@ const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}
           <ul>
             {education.map((e) => (
               <li>
-                <span class="when">{e.years}</span>
+                {e.years && <span class="when">{e.years}</span>}
                 <strong>{e.school}</strong>
-                <p>{d.experience.education[e.key]}</p>
+                <p>{d.experience.education[e.key as EduKey]}</p>
+                {e.credentials && (
+                  <span class="creds">
+                    {e.credentials.map((c) => (
+                      <a href={c.url} aria-label={`${d.experience.credential}: ${e.school}${c.label ? ` ${c.label}` : ""}`}>{c.label ?? d.experience.credential} <Fragment set:html={icon(ARROW, 13)} /></a>
+                    ))}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -163,6 +170,7 @@ const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}
     </section>
 
     <section id="projects" class="section wrap">
+      {/* Proyectos personales: ocultos hasta pulirlos. Para mostrarlos, sacar este comentario y volver a usar d.projects.title en el h2 de abajo.
       <h2 class="h"><span class="num">04.</span>{d.projects.title}</h2>
       <p class="section-lead">{d.projects.lead}</p>
       <div class="cards cards-2">
@@ -182,8 +190,8 @@ const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}
           );
         })}
       </div>
-
-      <h3 class="sub">{d.earlier.title}</h3>
+      */}
+      <h2 class="h"><span class="num">04.</span>{d.earlier.title}</h2>
       <p class="section-lead">{d.earlier.lead}</p>
       <ul class="earlier">
         {earlier.map((e) => (
@@ -298,6 +306,7 @@ const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}
   .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .card { position: relative; display: flex; flex-direction: column; gap: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; overflow: hidden; transition: border-color .25s, transform .25s; }
   .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); opacity: .9; }
+  .cards:not(.cards-2) .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .card:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); transform: translateY(-3px); }
   .card h3 { font-size: 20px; font-weight: 600; }
   .card p { flex: 1; }
@@ -320,6 +329,9 @@ const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}
   .edu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
   .edu strong { color: var(--text); font-weight: 600; }
   .edu p { font-size: 15px; margin-top: 2px; }
+  .creds { display: flex; gap: 14px; margin-top: 6px; font-family: var(--mono); font-size: 13px; }
+  .creds a { display: inline-flex; align-items: center; gap: 5px; color: var(--text); text-decoration: none; }
+  .creds a:hover { color: var(--green); }
   @media (max-width: 860px) { .exp { grid-template-columns: 1fr; gap: 48px; } }
 
   /* Trabajos anteriores */
