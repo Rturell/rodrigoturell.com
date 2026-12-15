@@ -19,7 +19,7 @@ npm run build
 
 ## Deploy
 
-Hosted on Vercel (project `rodrigoturell-com`). Every push to `main` deploys automatically.
+Hosted on Vercel (project `rodrigoturell-com`) at https://rodrigoturell-com.vercel.app. Every push to `main` deploys automatically.
 
 ## To do
 
