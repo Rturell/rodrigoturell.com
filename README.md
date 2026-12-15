@@ -1,15 +1,15 @@
 # rodrigoturell.com
 
-Portfolio de Rodrigo Turell, en Astro. Inglés en `/` y español en `/es/`.
+Portfolio of Rodrigo Turell, built with Astro. English at `/` and Spanish at `/es/`.
 
-## Dónde se edita cada cosa
+## Where to edit things
 
-- `src/i18n/en.ts` y `src/i18n/es.ts`: todos los textos.
-- `src/data.ts`: links, stack, casos de trabajo, proyectos, experiencia y formación.
-- `src/components/Home.astro`: la página y sus estilos.
-- `scripts/og.mjs`: imagen para compartir (`public/og.png`). Correr `node scripts/og.mjs` si cambia.
+- `src/i18n/en.ts` and `src/i18n/es.ts`: all the copy.
+- `src/data.ts`: links, stack, work cases, projects, experience and education.
+- `src/components/Home.astro`: the page and its styles.
+- `scripts/og.mjs`: social share image (`public/og.png`). Run `node scripts/og.mjs` after changing it.
 
-## Comandos
+## Commands
 
 ```sh
 npm install
@@ -17,7 +17,13 @@ npm run dev     # http://localhost:4321
 npm run build
 ```
 
-## Pendiente
+## Deploy
 
-- Casos de "What I do": son genéricos, reemplazar por trabajos reales (sin nombres de clientes).
-- CV actualizado en PDF (el anterior era de 2023 y no se incluyó).
+Hosted on Vercel (project `rodrigoturell-com`). Every push to `main` deploys automatically.
+
+## To do
+
+- "What I do" cases are generic: replace them with real work (without client names).
+- Side projects are commented out in `Home.astro` and `llms.txt.ts` until they're ready.
+- Updated resume PDF (the previous one was from 2023 and wasn't included).
+- Move the rodrigoturell.com domain from Netlify to Vercel.
