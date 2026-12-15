@@ -1,0 +1,84 @@
+---
+import { languages, paths, t, type Lang } from "../i18n";
+import { profile } from "../data";
+
+interface Props { lang: Lang; title: string; description: string; jsonLd: object }
+const { lang, title, description, jsonLd } = Astro.props;
+const site = Astro.site;
+const canonical = new URL(paths[lang], site);
+const ogLocale = (l: Lang) => t(l).locale.replace("-", "_");
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0b0d12" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href={canonical} />
+  {Object.keys(languages).map((l) => (
+    <link rel="alternate" hreflang={l} href={new URL(paths[l as Lang], site)} />
+  ))}
+  <link rel="alternate" hreflang="x-default" href={new URL("/", site)} />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content={profile.name} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content={ogLocale(lang)} />
+  {Object.keys(languages).filter((l) => l !== lang).map((l) => (
+    <meta property="og:locale:alternate" content={ogLocale(l as Lang)} />
+  ))}
+  <meta property="og:image" content={new URL("/og.png", site)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script async src={`https://www.googletagmanager.com/gtag/js?id=${profile.analyticsId}`}></script>
+  <script is:inline define:vars={{ id: profile.analyticsId }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", id);
+  </script>
+</head>
+<body>
+  <slot />
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #0b0d12;
+    --bg-2: #11151d;
+    --bg-3: #171c26;
+    --line: rgb(204 214 246 / .1);
+    --text: #ccd6f6;
+    --muted: #8892b0;
+    --green: #00e599;
+    --magenta: #e52ee5;
+    --yellow: #ffd333;
+    --orange: #ff7e44;
+    --red: #ff4060;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --radius: 14px;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--muted); font-family: var(--sans); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { color: var(--text); margin: 0; line-height: 1.15; }
+  p { margin: 0; }
+  ::selection { background: var(--green); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+</style>

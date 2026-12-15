@@ -1,0 +1,85 @@
+export default {
+  locale: "en-US",
+  meta: {
+    title: "Rodrigo Turell · Full Stack Developer",
+    description: "Full stack developer from Montevideo, Uruguay. Five years designing and building solutions on NetSuite and Shopify, with a background in advertising and design.",
+  },
+  nav: { about: "about", work: "work", experience: "experience", projects: "projects", contact: "contact" },
+  hero: {
+    role: "Full Stack Developer",
+    lead: "For the past five years I've been designing and building solutions on NetSuite and Shopify: storefronts, integrations and the scripts that keep a business running behind them.",
+    primary: "See what I do",
+    secondary: "Get in touch",
+    codeComment: "// a quick summary",
+  },
+  about: {
+    title: "about",
+    body: [
+      "I'm a full stack developer based in Montevideo, Uruguay. I work at UnlockCommerce, where I design and build e-commerce and ERP solutions for companies running on NetSuite and Shopify.",
+      "Before writing code I spent years as a creative copywriter and graphic designer in advertising agencies. That background still shows: I care about how things read, how they look and whether people actually understand them.",
+      "I studied Communication Sciences, trained as a full stack developer at Hack Academy and I keep learning. Most recently, Harvard's CS50.",
+    ],
+    stackTitle: "Tools I use",
+    stack: { commerce: "Commerce", frontend: "Front end", backend: "Back end & data", tools: "Tools" },
+  },
+  work: {
+    title: "what I do",
+    lead: "Most of my client work is under NDA, so here's the kind of problems I solve, without names.",
+    cases: {
+      suitescript: { label: "NetSuite", title: "Automating the back office with SuiteScript", text: "User event, scheduled and map/reduce scripts and Suitelets that automate order, inventory and fulfillment workflows, so teams stop doing by hand what NetSuite can do on its own." },
+      suitecommerce: { label: "SuiteCommerce", title: "B2B and B2C stores on NetSuite", text: "Themes and extensions for SuiteCommerce storefronts: custom checkout steps, customer-specific pricing and account features, all running on live NetSuite data." },
+      shopify: { label: "Shopify", title: "Custom Shopify themes", text: "Online Store 2.0 themes and sections in Liquid that merchants can edit on their own from the theme editor, built to be fast and accessible." },
+      integrations: { label: "Integrations", title: "Shopify and NetSuite, in sync", text: "Keeping orders, stock, prices and customers in sync between the storefront and the ERP, so both sides always tell the same story." },
+    },
+  },
+  experience: {
+    title: "experience",
+    present: "Present",
+    items: {
+      ucFull: { role: "Full Stack Developer", text: "Design and development of NetSuite, SuiteCommerce and Shopify solutions, from the storefront to the scripts and integrations behind it." },
+      ucUi: { role: "Web UI Developer", text: "Front end for SuiteCommerce and Shopify stores." },
+      freelanceDev: { role: "Front End Developer & Designer", text: "Design and development of websites for small businesses and organizations." },
+      freelanceCopy: { role: "Copywriter & Graphic Designer", text: "Copy, branding and design for brands and agencies." },
+      escenario: { role: "Creative Copywriter", text: "Campaigns for TV, radio, print and digital." },
+      vaca: { role: "Creative Copywriter & Graphic Designer", text: "Concepts, copy and design for advertising campaigns." },
+    },
+    educationTitle: "Education",
+    education: {
+      cs50: "Introduction to Computer Science: C, Python, SQL, algorithms and data structures.",
+      coderhouse: "JavaScript and React courses.",
+      hack: "Full Stack Developer bootcamp: front end, PHP, Laravel and MySQL.",
+      udelar: "Bachelor's degree in Communication Sciences.",
+    },
+  },
+  projects: {
+    title: "side projects",
+    lead: "Things I build for myself, to try new tools and scratch my own itches.",
+    items: {
+      tickets: { name: "Ticket Album", text: "A digital album for the tickets of every show you've been to, to share with your friends. Login, photo uploads and a Postgres database behind it." },
+      lights: { name: "Home Lights", text: "A local dashboard to control the smart bulbs at home through their UDP API, with scenes, rooms and iPhone shortcuts." },
+    },
+    live: "Live site",
+    code: "Code",
+    private: "Private repo",
+  },
+  earlier: {
+    title: "earlier work",
+    lead: "Where it all started: WordPress themes, static sites and my first apps.",
+    items: {
+      capitulo: "Custom WordPress theme for the institutional site of Capítulo Uruguay. I handled the layout and the development.",
+      idas: "Extension project of Universidad de la República and FADU with the Idas y Vueltas organization. Design students did UX and UI; I built the site in WordPress.",
+      blacksmoke: "My first freelance project: design and development of the site for the Uruguayan hard rock band Black Smoke. I've rebuilt it since in Svelte, React and Astro to learn each one.",
+      autovip: "Laravel site with user registration, login and a content admin. Final project of the Hack Academy bootcamp.",
+      movies: "Movie search app on top of the OMDb API. Where I learned to love consuming APIs.",
+    },
+  },
+  contact: {
+    title: "contact",
+    heading: "Let's build something.",
+    text: "Have a project on NetSuite or Shopify, or anything on the web? Write me.",
+    button: "Say hello",
+  },
+  footer: { built: "Built with Astro, deployed on Vercel." },
+  langLabel: "Language",
+  menuLabel: "Main",
+};

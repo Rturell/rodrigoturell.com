@@ -1,0 +1,345 @@
+---
+import Base from "../layouts/Base.astro";
+import { languages, paths, t, type Lang } from "../i18n";
+import { profile, stack, cases, sideProjects, earlier, jobs, education, type StackGroup } from "../data";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+
+const monthFmt = new Intl.DateTimeFormat(d.locale, { month: "short", year: "numeric" });
+const date = (ym: string) => { const [y, m] = ym.split("-").map(Number); return monthFmt.format(new Date(y, m - 1, 1)); };
+const year = new Date().getFullYear();
+const groups = Object.keys(stack) as StackGroup[];
+const pageUrl = new URL(paths[lang], Astro.site).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: pageUrl,
+  inLanguage: d.locale,
+  mainEntity: {
+    "@type": "Person",
+    "@id": new URL("/#rodrigo", Astro.site).href,
+    name: profile.name,
+    jobTitle: d.hero.role,
+    description: d.meta.description,
+    email: `mailto:${profile.email}`,
+    url: new URL("/", Astro.site).href,
+    image: new URL("/og.png", Astro.site).href,
+    address: { "@type": "PostalAddress", addressLocality: "Montevideo", addressCountry: "UY" },
+    worksFor: { "@type": "Organization", name: "UnlockCommerce" },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Universidad de la República" },
+      { "@type": "EducationalOrganization", name: "Hack Academy" },
+    ],
+    knowsAbout: groups.flatMap((g) => stack[g]),
+    knowsLanguage: ["es", "en"],
+    sameAs: [profile.linkedin, profile.github],
+  },
+};
+
+const ARROW = '<path d="M7 17 17 7M8 7h9v9"/>';
+const GITHUB = '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>';
+const LINKEDIN = '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>';
+const MAIL = '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>';
+const icon = (paths: string, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+---
+<Base lang={lang} title={d.meta.title} description={d.meta.description} jsonLd={jsonLd}>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href={paths[lang]}><span class="g">~/</span>rodrigo<span class="cursor" aria-hidden="true">_</span></a>
+      <nav class="nav" aria-label={d.menuLabel}>
+        <a href="#about">{d.nav.about}</a>
+        <a href="#work">{d.nav.work}</a>
+        <a href="#experience">{d.nav.experience}</a>
+        <a href="#projects">{d.nav.projects}</a>
+        <a href="#contact">{d.nav.contact}</a>
+      </nav>
+      <div class="langs" aria-label={d.langLabel}>
+        {Object.keys(languages).map((l) => (
+          <a href={paths[l as Lang]} hreflang={l} lang={l} aria-current={l === lang ? "page" : undefined} title={languages[l as Lang]}>{l}</a>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="prompt"><span class="g">rodrigo@uy</span>:<span class="b">~</span>$ <span class="typed">whoami</span></p>
+        <h1>{profile.name}</h1>
+        <p class="role">{d.hero.role}<span class="cursor" aria-hidden="true">_</span></p>
+        <p class="lead">{d.hero.lead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">{d.hero.primary}</a>
+          <a class="btn" href="#contact">{d.hero.secondary}</a>
+          <span class="icons">
+            <a class="icon-link" href={profile.github} aria-label="GitHub" set:html={icon(GITHUB, 20)} />
+            <a class="icon-link" href={profile.linkedin} aria-label="LinkedIn" set:html={icon(LINKEDIN, 20)} />
+          </span>
+        </div>
+      </div>
+
+      <figure class="code" aria-hidden="true">
+        <div class="code-bar"><i></i><i></i><i></i><span>rodrigo.ts</span></div>
+<pre><code><span class="c">{d.hero.codeComment}</span>
+<span class="k">const</span> <span class="v">rodrigo</span> = {"{"}
+  role: <span class="s">"Full Stack Developer"</span>,
+  basedIn: <span class="s">"Montevideo, UY"</span>,
+  focus: [<span class="s">"NetSuite"</span>, <span class="s">"Shopify"</span>],
+  yearsOnNetSuite: <span class="n">5</span>,
+  before: <span class="s">"copywriter & designer"</span>,
+  stack: [<span class="s">"SuiteScript"</span>, <span class="s">"Liquid"</span>, <span class="s">"React"</span>, <span class="s">"Astro"</span>],
+  openToWork: <span class="k">true</span>,
+{"}"};</code></pre>
+      </figure>
+    </section>
+
+    <section id="about" class="section wrap">
+      <h2 class="h"><span class="num">01.</span>{d.about.title}</h2>
+      <div class="about">
+        <div class="prose">
+          {d.about.body.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="stack">
+          <h3 class="label">{d.about.stackTitle}</h3>
+          {groups.map((g) => (
+            <div class="stack-group">
+              <span class="stack-name">{d.about.stack[g]}</span>
+              <ul class="tags">{stack[g].map((s) => <li>{s}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section wrap">
+      <h2 class="h"><span class="num">02.</span>{d.work.title}</h2>
+      <p class="section-lead">{d.work.lead}</p>
+      <div class="cards">
+        {cases.map((c) => {
+          const x = d.work.cases[c.key];
+          return (
+            <article class="card" style={`--c: var(--${c.accent})`}>
+              <span class="card-label">{x.label}</span>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+              <ul class="tags">{c.tags.map((s) => <li>{s}</li>)}</ul>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="experience" class="section wrap">
+      <h2 class="h"><span class="num">03.</span>{d.experience.title}</h2>
+      <div class="exp">
+        <ol class="timeline">
+          {jobs.map((j) => {
+            const x = d.experience.items[j.key];
+            return (
+              <li style={`--c: var(--${j.accent})`}>
+                <span class="when">{date(j.start)} — {j.end ? date(j.end) : d.experience.present}</span>
+                <h3>{x.role} <span class="at">@ {j.company}</span></h3>
+                <p>{x.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <div class="edu">
+          <h3 class="label">{d.experience.educationTitle}</h3>
+          <ul>
+            {education.map((e) => (
+              <li>
+                <span class="when">{e.years}</span>
+                <strong>{e.school}</strong>
+                <p>{d.experience.education[e.key]}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section wrap">
+      <h2 class="h"><span class="num">04.</span>{d.projects.title}</h2>
+      <p class="section-lead">{d.projects.lead}</p>
+      <div class="cards cards-2">
+        {sideProjects.map((p) => {
+          const x = d.projects.items[p.key];
+          return (
+            <article class="card" style={`--c: var(--${p.accent})`}>
+              <h3>{x.name}</h3>
+              <p>{x.text}</p>
+              <ul class="tags">{p.tags.map((s) => <li>{s}</li>)}</ul>
+              <div class="card-links">
+                {"live" in p
+                  ? <a href={p.live}>{d.projects.live} <Fragment set:html={icon(ARROW, 14)} /></a>
+                  : <span class="muted">{d.projects.private}</span>}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <h3 class="sub">{d.earlier.title}</h3>
+      <p class="section-lead">{d.earlier.lead}</p>
+      <ul class="earlier">
+        {earlier.map((e) => (
+          <li>
+            <div class="earlier-main">
+              <h4>{e.name}</h4>
+              <p>{d.earlier.items[e.key]}</p>
+              <ul class="tags tags-sm">{e.tags.map((s) => <li>{s}</li>)}</ul>
+            </div>
+            <div class="earlier-links">
+              {"live" in e && <a href={e.live} aria-label={`${d.projects.live}: ${e.name}`}>{d.projects.live} <Fragment set:html={icon(ARROW, 14)} /></a>}
+              {"code" in e && <a href={e.code} aria-label={`${d.projects.code}: ${e.name}`}>{d.projects.code} <Fragment set:html={icon(ARROW, 14)} /></a>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contact" class="section wrap contact">
+      <h2 class="h"><span class="num">05.</span>{d.contact.title}</h2>
+      <p class="contact-heading">{d.contact.heading}</p>
+      <p class="section-lead">{d.contact.text}</p>
+      <a class="btn btn-primary btn-lg" href={`mailto:${profile.email}`}><Fragment set:html={icon(MAIL)} />{d.contact.button}</a>
+      <p class="contact-mail"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© {year} {profile.name}</span>
+    <span>{d.footer.built}</span>
+    <span class="foot-links">
+      <a href={profile.github} aria-label="GitHub" set:html={icon(GITHUB)} />
+      <a href={profile.linkedin} aria-label="LinkedIn" set:html={icon(LINKEDIN)} />
+    </span>
+  </footer>
+</Base>
+
+<style>
+  /* Header */
+  .top { position: sticky; top: 0; z-index: 10; background: rgb(11 13 18 / .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top-row { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { font-family: var(--mono); font-weight: 700; color: var(--text); text-decoration: none; font-size: 17px; }
+  .g { color: var(--green); }
+  .b { color: #7aa2f7; }
+  .cursor { color: var(--green); animation: blink 1.1s steps(1) infinite; margin-left: 2px; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .nav { display: flex; gap: 22px; margin-left: auto; font-family: var(--mono); font-size: 14px; }
+  .nav a { text-decoration: none; transition: color .2s; }
+  .nav a:hover { color: var(--green); }
+  .langs { display: flex; gap: 2px; font-family: var(--mono); font-size: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  .langs a { text-decoration: none; padding: 3px 8px; border-radius: 6px; }
+  .langs a[aria-current] { background: var(--bg-3); color: var(--green); }
+  @media (max-width: 820px) { .nav { display: none; } .langs { margin-left: auto; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; min-height: calc(100svh - 64px); padding-block: 72px; }
+  .prompt { font-family: var(--mono); font-size: 15px; margin-bottom: 18px; }
+  .typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; color: var(--text); width: 6ch; animation: type .9s steps(6) .3s both; }
+  @keyframes type { from { width: 0; } }
+  h1 { font-family: var(--mono); font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -.04em; }
+  .role { font-family: var(--mono); font-size: clamp(20px, 2.6vw, 28px); color: var(--green); margin-top: 10px; }
+  .lead { font-size: 19px; max-width: 34em; margin-top: 24px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 15px; font-weight: 500; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px 20px; transition: border-color .2s, background .2s, transform .2s; }
+  .btn:hover { border-color: var(--green); transform: translateY(-1px); }
+  .btn-primary { background: var(--green); border-color: var(--green); color: var(--bg); }
+  .btn-primary:hover { background: #3dffb6; }
+  .btn-lg { font-size: 17px; padding: 16px 28px; }
+  .icons { display: flex; }
+  .icon-link { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 10px; color: var(--muted); transition: color .2s, background .2s; }
+  .icon-link:hover { color: var(--green); background: var(--bg-2); }
+
+  .code { margin: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px -30px rgb(0 229 153 / .18); }
+  .code-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; }
+  .code-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+  .code-bar i:nth-child(2) { background: var(--yellow); }
+  .code-bar i:nth-child(3) { background: var(--green); }
+  .code-bar span { margin-left: 10px; }
+  .code pre { margin: 0; padding: 22px 24px; font-family: var(--mono); font-size: 14px; line-height: 1.75; color: var(--text); overflow-x: auto; }
+  .code .c { color: #5c6784; font-style: italic; }
+  .code .k { color: var(--magenta); }
+  .code .v { color: #7aa2f7; }
+  .code .s { color: var(--green); }
+  .code .n { color: var(--orange); }
+  @media (max-width: 960px) { .hero { grid-template-columns: 1fr; min-height: 0; padding-block: 56px 32px; gap: 40px; } }
+  @media (max-width: 480px) { .code pre { font-size: 12.5px; padding: 18px; } }
+
+  /* Secciones */
+  .section { padding-block: 88px; border-top: 1px solid var(--line); }
+  @media (max-width: 640px) { .section { padding-block: 64px; } }
+  .h { display: flex; align-items: baseline; gap: 12px; font-family: var(--mono); font-size: clamp(26px, 3.4vw, 36px); font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
+  .num { color: var(--green); font-size: .6em; font-weight: 500; }
+  .section-lead { max-width: 40em; margin-bottom: 36px; }
+  .label { font-family: var(--mono); font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 16px; }
+  .sub { font-family: var(--mono); font-size: 22px; margin: 72px 0 10px; }
+  .sub::before { content: "// "; color: var(--green); }
+  .muted { color: #5c6784; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .tags li { font-family: var(--mono); font-size: 12.5px; color: var(--text); background: var(--bg-3); border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; }
+  .tags-sm li { font-size: 11.5px; padding: 2px 8px; }
+
+  /* Sobre mí */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; margin-top: 12px; }
+  .prose { display: grid; gap: 18px; font-size: 18px; }
+  .stack { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; align-self: start; }
+  .stack-group + .stack-group { margin-top: 18px; }
+  .stack-name { display: block; font-family: var(--mono); font-size: 13px; color: var(--green); margin-bottom: 8px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* Tarjetas */
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { position: relative; display: flex; flex-direction: column; gap: 12px; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; overflow: hidden; transition: border-color .25s, transform .25s; }
+  .card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--c); opacity: .9; }
+  .card:hover { border-color: color-mix(in srgb, var(--c) 45%, transparent); transform: translateY(-3px); }
+  .card h3 { font-size: 20px; font-weight: 600; }
+  .card p { flex: 1; }
+  .card-label { font-family: var(--mono); font-size: 13px; color: var(--c); }
+  .card-links { display: flex; gap: 18px; font-family: var(--mono); font-size: 14px; margin-top: 4px; }
+  .card-links a, .earlier-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; }
+  .card-links a:hover, .earlier-links a:hover { color: var(--green); }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } .card { padding: 22px; } }
+
+  /* Experiencia */
+  .exp { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; margin-top: 12px; }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 34px 28px; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--c); }
+  .timeline li:first-child::before { background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 20%, transparent); }
+  .timeline li:last-child { padding-bottom: 0; }
+  .when { display: block; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .timeline h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .at { color: var(--c); font-weight: 500; }
+  .edu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .edu strong { color: var(--text); font-weight: 600; }
+  .edu p { font-size: 15px; margin-top: 2px; }
+  @media (max-width: 860px) { .exp { grid-template-columns: 1fr; gap: 48px; } }
+
+  /* Trabajos anteriores */
+  .earlier { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .earlier > li { display: flex; gap: 32px; justify-content: space-between; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .earlier h4 { color: var(--text); font-size: 18px; font-weight: 600; margin: 0 0 4px; }
+  .earlier p { max-width: 44em; margin-bottom: 12px; }
+  .earlier-links { display: flex; gap: 18px; flex-shrink: 0; font-family: var(--mono); font-size: 14px; padding-top: 3px; }
+  @media (max-width: 640px) { .earlier > li { flex-direction: column; gap: 10px; } }
+
+  /* Contacto */
+  .contact { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .contact .h { justify-content: center; }
+  .contact-heading { font-family: var(--mono); font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: var(--text); letter-spacing: -.03em; margin: 8px 0 14px; }
+  .contact-mail { margin-top: 18px; font-family: var(--mono); font-size: 14px; }
+  .contact-mail a { text-decoration: none; }
+  .contact-mail a:hover { color: var(--green); }
+
+  /* Footer */
+  .foot { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; padding-block: 32px 40px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; }
+  .foot-links { display: flex; gap: 14px; }
+  .foot-links a:hover { color: var(--green); }
+</style>
